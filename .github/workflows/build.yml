@@ -1,0 +1,37 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build
+        run: |
+          set -o pipefail
+          gradle build --stacktrace 2>&1 | tee build.log
+      - name: Tampilkan error
+        if: failure()
+        run: |
+          msg=$( { grep -E -A4 'error:|What went wrong' build.log || tail -n 40 build.log; } | head -n 80 )
+          msg="${msg//'%'/%25}"; msg="${msg//$'\n'/%0A}"
+          echo "::error title=Build gagal::${msg}"
+      - name: Terbitkan jar
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${GITHUB_RUN_NUMBER}" build/libs/*.jar \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "NURZ Light build ${GITHUB_RUN_NUMBER}" \
+            --notes "Mod NeoForge 1.21.1. Unduh file .jar di bawah lalu taruh di folder mods."

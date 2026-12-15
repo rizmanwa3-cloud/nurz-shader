@@ -1,0 +1,8 @@
+{
+  "key.categories.nurzlight": "NURZ Light",
+  "key.nurzlight.toggle": "Nyalakan/matikan NURZ Light",
+  "nurzlight.configuration.title": "NURZ Light",
+  "nurzlight.configuration.enabled": "Aktif",
+  "nurzlight.configuration.shadowStrength": "Kekuatan bayangan",
+  "nurzlight.configuration.colorStrength": "Kekuatan warna"
+}

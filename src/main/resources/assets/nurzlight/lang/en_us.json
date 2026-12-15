@@ -1,0 +1,8 @@
+{
+  "key.categories.nurzlight": "NURZ Light",
+  "key.nurzlight.toggle": "Toggle NURZ Light",
+  "nurzlight.configuration.title": "NURZ Light",
+  "nurzlight.configuration.enabled": "Enabled",
+  "nurzlight.configuration.shadowStrength": "Shadow strength",
+  "nurzlight.configuration.colorStrength": "Color strength"
+}
